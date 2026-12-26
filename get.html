@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Bowdrobe</title>
+<meta name="description" content="Your wardrobe, organised on your phone. Download for iPhone or Android.">
+<meta property="og:title" content="Get Bowdrobe">
+<meta property="og:description" content="Your wardrobe, organised on your phone. Download for iPhone or Android.">
+<script>
+  var IOS = "https://apps.apple.com/app/id6851308499";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.pixelroute.bowdrobe";
+
+  function storeFor(ua, touchPoints) {
+    if (/android/i.test(ua)) return ANDROID;
+    if (/iphone|ipad|ipod/i.test(ua)) return IOS;
+    // Newer iPads identify themselves as a Mac, but have a touch screen
+    if (/macintosh/i.test(ua) && touchPoints > 1) return IOS;
+    return null; // computers see the two buttons below
+  }
+
+  var target = storeFor(navigator.userAgent, navigator.maxTouchPoints || 0);
+  if (target) location.replace(target);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: #ffe3ef; color: #5c1237; font-family: system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; width: min(320px, 100%); box-sizing: border-box; }
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  p { margin: 0 0 24px; line-height: 1.5; }
+  a { display: block; margin-top: 12px; padding: 16px; border-radius: 14px;
+      background: #b8145f; color: #fff; font-weight: 600; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #5c1237; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bowdrobe</h1>
+  <p>Pick your phone to download the app.</p>
+  <a href="https://apps.apple.com/app/id6851308499">Download for iPhone</a>
+  <a href="https://play.google.com/store/apps/details?id=com.pixelroute.bowdrobe">Download for Android</a>
+</main>
+</body>
+</html>
